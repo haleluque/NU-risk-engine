@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: nu-risk-engine
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: nu-risk-engine
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+logging:
+  level:
+    "[com.haleluque.nu.risk.engine]": INFO
+    "[org.springframework.kafka]": WARN
