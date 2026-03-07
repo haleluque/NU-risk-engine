@@ -11,6 +11,8 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.kafka.core.KafkaTemplate;
 
+import java.util.Objects;
+
 /**
  * Output adapter: sends the risk decision to topic risk-events.
  */
@@ -33,7 +35,8 @@ public class RiskDecisionProducer {
     public void send(@NonNull RiskValidation validation) {
         try {
             String payload = objectMapper.writeValueAsString(validation);
-            kafkaTemplate.send(TOPIC_RISK_EVENTS, validation.transactionId(), payload);
+            String key = Objects.requireNonNull(validation.transactionId(), "transactionId");
+            kafkaTemplate.send(TOPIC_RISK_EVENTS, key, payload);
             log.info("Risk decision sent to {}: transactionId={}, status={}, reason={}",
                     TOPIC_RISK_EVENTS,
                     validation.transactionId(),

@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 public final class RiskService {
 
-    private static final BigDecimal DAILY_LIMIT = new BigDecimal("10000");
+    private static final BigDecimal DAILY_LIMIT = new BigDecimal("2000");
     private static final String REJECT_REASON = "Amount exceeds daily limit";
     private static final String APPROVE_REASON = "OK";
 
