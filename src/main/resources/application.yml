@@ -1,3 +1,5 @@
+# Default values for LOCAL environment (Kafka running on host, port 29092).
+# In Kubernetes, the "kubernetes" profile and application-kubernetes.yml are used (Kafka in the cluster).
 server:
   port: 8081
 

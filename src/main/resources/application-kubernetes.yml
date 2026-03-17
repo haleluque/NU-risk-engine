@@ -1,0 +1,38 @@
+# Configuration for execution within the Kubernetes cluster (nucore-lab).
+# Activated with spring.profiles.active=kubernetes (ConfigMap of the deployment).
+# Includes the same properties as application.yml; only Kafka (service in the cluster) changes.
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+spring:
+  application:
+    name: nu-risk-engine
+  kafka:
+    bootstrap-servers: kafka.nucore-lab.svc.cluster.local:9092
+    consumer:
+      group-id: nu-risk-engine
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+logging:
+  level:
+    "[com.haleluque.nu.risk.engine]": INFO
+    "[org.springframework.kafka]": WARN
